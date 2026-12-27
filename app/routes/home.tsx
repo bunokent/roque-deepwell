@@ -34,7 +34,7 @@ const callDetails = [
   { title: "Site", text: "Barangay, sitio or purok, and how to reach it." },
   { title: "Use", text: "Household, farming, livestock or other." },
   { title: "Existing setup", text: "Any well, pump or plumbing already there." },
-  { title: "Preferred day/time", text: "When you can take a call." },
+  { title: "Scheduling info", text: "Preferred day/time" },
 ];
 
 function Seam() {
