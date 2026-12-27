@@ -627,7 +627,7 @@ export default function Home() {
                 <span className="reveal-line"><span>Before you call.</span></span>
               </h2>
               <p className="section-intro" data-fade>
-                Have these ready so the call is useful.
+                Have these ready so the call goes smoothly.
               </p>
             </div>
 
