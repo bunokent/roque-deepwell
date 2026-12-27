@@ -274,6 +274,7 @@ export default function Home() {
   const [introDone, setIntroDone] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -449,6 +450,27 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Scroll spy: highlight the nav link for the section currently in view.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-15% 0% -50% 0%", threshold: 0.1 }
+    );
+
+    document.querySelectorAll("section[id]").forEach((section) =>
+      observer.observe(section)
+    );
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div ref={rootRef} className="page-shell">
       {!introDone && (
@@ -484,10 +506,34 @@ export default function Home() {
             <span className="brand-sub">Getafe, Bohol</span>
           </a>
           <nav className="header-nav" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#wells">Wells</a>
-            <a href="#pumps">Pumps</a>
-            <a href="#location">Location</a>
+            <a
+              href="#services"
+              onClick={() => setActiveSection("services")}
+              className={activeSection === "services" ? "is-active" : undefined}
+            >
+              Services
+            </a>
+            <a
+              href="#wells"
+              onClick={() => setActiveSection("wells")}
+              className={activeSection === "wells" ? "is-active" : undefined}
+            >
+              Wells
+            </a>
+            <a
+              href="#pumps"
+              onClick={() => setActiveSection("pumps")}
+              className={activeSection === "pumps" ? "is-active" : undefined}
+            >
+              Pumps
+            </a>
+            <a
+              href="#location"
+              onClick={() => setActiveSection("location")}
+              className={activeSection === "location" ? "is-active" : undefined}
+            >
+              Location
+            </a>
             <a href={PHONE_HREF} className="nav-call">Call now</a>
           </nav>
           <button
@@ -502,10 +548,34 @@ export default function Home() {
           </button>
         </div>
         <nav id="mobile-nav" className={`mobile-nav${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation">
-          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-          <a href="#wells" onClick={() => setMenuOpen(false)}>Wells</a>
-          <a href="#pumps" onClick={() => setMenuOpen(false)}>Pumps</a>
-          <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>
+          <a
+            href="#services"
+            onClick={() => { setMenuOpen(false); setActiveSection("services"); }}
+            className={activeSection === "services" ? "is-active" : undefined}
+          >
+            Services
+          </a>
+          <a
+            href="#wells"
+            onClick={() => { setMenuOpen(false); setActiveSection("wells"); }}
+            className={activeSection === "wells" ? "is-active" : undefined}
+          >
+            Wells
+          </a>
+          <a
+            href="#pumps"
+            onClick={() => { setMenuOpen(false); setActiveSection("pumps"); }}
+            className={activeSection === "pumps" ? "is-active" : undefined}
+          >
+            Pumps
+          </a>
+          <a
+            href="#location"
+            onClick={() => { setMenuOpen(false); setActiveSection("location"); }}
+            className={activeSection === "location" ? "is-active" : undefined}
+          >
+            Location
+          </a>
           <a href={PHONE_HREF} className="nav-call">Call now</a>
         </nav>
       </header>
@@ -680,6 +750,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>Roque Deepwell Drilling Services</span>
+          <a href="https://www.facebook.com/profile.php?id=100063952329029" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="#top">Back to top</a>
         </div>
       </footer>

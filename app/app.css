@@ -289,6 +289,12 @@ ol {
   border-bottom: 0;
 }
 
+.header-nav a.is-active,
+.mobile-nav a.is-active {
+  color: var(--ink);
+  font-weight: 560;
+}
+
 @media (max-width: 760px) {
   .header-inner {
     min-height: 68px;
